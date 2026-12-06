@@ -1,4 +1,4 @@
-"""Write VMD files from an explicit plan and actual model bones. TRAE / GPT-6 / 模型 ID 无法确认。"""
+"""Write VMD files from an explicit plan and actual model bones. TRAE / GPT-6 / model ID unavailable."""
 
 import argparse
 import hashlib

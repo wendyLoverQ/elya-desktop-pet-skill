@@ -7,7 +7,7 @@ from pathlib import Path
 
 import av
 
-# 下载公开原版语音并转为参考 WAV，保留来源与逐字文本。TRAE / GPT-6 / 模型 ID 无法确认。
+# Download original recordings and create reference WAVs with provenance and transcripts. TRAE / GPT-6 / model ID unavailable.
 parser = argparse.ArgumentParser()
 parser.add_argument("manifest", type=Path)
 parser.add_argument("output", type=Path)
@@ -49,7 +49,7 @@ if report_path.exists():
 results = []
 args.output.mkdir(parents=True, exist_ok=True)
 
-# 持续保存成功条目与失败原因，不以文件数量冒充完成。TRAE / GPT-6 / 模型 ID 无法确认。
+# Persist successful items and failure details without claiming partial output is complete. TRAE / GPT-6 / model ID unavailable.
 def save_manifest():
     report_path.write_text(json.dumps({
         "character": manifest["character"],
