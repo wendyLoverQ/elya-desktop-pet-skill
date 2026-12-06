@@ -100,8 +100,6 @@ def validate(card, pack, provenance):
         "evidenceCoverage": len(keys),
         "memoryRoles": sorted(roles),
         "provenanceCategories": dict(Counter(evidence[k].get("category", "unspecified") for k in keys)),
-        "factualAndSemanticReviewRequired": True,
-        "runtimeBindingAndPlaybackValidationRequired": True,
     }
 
 

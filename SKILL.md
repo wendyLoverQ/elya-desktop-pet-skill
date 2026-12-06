@@ -32,7 +32,7 @@ description: Build rich Elya character pets with full V3 cards, 200+ meaningful 
 
 保存来源清单及与事实对应的原文位置。人物经历、世界设定、关系和偏好应有原作或用户材料支持。明确区分原作事实、原创设定和用户已发生的共同经历；原创陪伴场景不能写成原作事实或伪造的用户回忆。
 
-资料应覆盖身份与时间线、关键经历、目标与冲突、能力与限制、日常习惯、审美与偏好、人物关系、说话方式、情绪变化及交往边界。围绕实际角色取材，不把所有人物套成通用的傲娇、蛋糕或工作提醒。
+资料应覆盖身份与时间线、关键经历、目标与冲突、能力与限制、日常习惯、审美与偏好、人物关系、说话方式、情绪变化及交往边界。围绕实际角色取材，不套用其他角色的设定、偏好或通用陪伴模板。
 
 ## 2. 皮肤与头像
 
@@ -76,7 +76,7 @@ description: Build rich Elya character pets with full V3 cards, 200+ meaningful 
 
 优先独立 OGG/WAV/MP3。保存每条的标题、下载 URL、逐字文本和原文件。选择与原作台词对应、语言和说话人正确的清晰录音，排除配音混剪、模仿与生成音。
 
-[音频下载脚本](scripts/prepare-original-voices.py) 接收含 `character/language/voiceActor/catalogUrl/items` 的来源清单；每项含 `filename/title/url/text`。使用所选 Python 解释器，依赖 PyAV 与 curl；缺依赖时在仓库外任务环境安装。脚本保留原文件，转为 24 kHz 单声道 16 位 PCM WAV，保存时长与哈希，不覆盖现有素材。下载失败的条目保留失败记录，不报告获得完整语音库。
+[音频下载脚本](scripts/prepare-original-voices.py) 接收含 `character/language/voiceActor/catalogUrl/items` 的来源清单；每项含 `filename/title/url/text`。执行 `python scripts/prepare-original-voices.py <来源清单.json> <输出目录>`，使用所选 Python 解释器，依赖 PyAV 与 curl；缺依赖时在仓库外任务环境安装。脚本保留原文件，转为 24 kHz 单声道 16 位 PCM WAV，保存时长与哈希，不覆盖现有素材。下载或解码失败时，将具体条目和错误写入 `原版语音清单.json` 并以失败状态退出，不能报告获得完整语音库。
 
 选清晰、完整的 **3～8 秒**人声，成对保存 `reference.wav/reference.txt`。按句子边界截取，原文必须与声音严格一致；避免伴奏、其他人声、残句和明显噪声。
 
@@ -111,3 +111,11 @@ MMD 用 VMD，VRM 用 VRMA；其他皮肤按正式能力配置。不改扩展名
 成品应能结合人物经历、关系、偏好和时间线回答问题，在不同情绪下保持人物特点，并使用所制作的头像、模型、动作与声音。内容缺少或表现粗糙时补充人物材料、重写对话、调整音色或动作，实际改善成品。
 
 交付可导入角色卡、头像、记忆包、来源证据、声音文件、动作与简短使用说明。说明实际做成的内容及仍缺少的部分，不把制作报告当作桌宠成品。发布 Skill 时仅包含通用步骤和脚本，不夹带角色实例、模型、配音、个人记忆、凭据、本机配置或整个 Elya 仓库。
+
+## 8. 更新 Skill 与同步 GitHub
+
+用户要求更新并发布本 Skill 时，把修改同步到已经指定的 Skill 仓库，提交并推送 GitHub。沿用已有 Git 认证和当前会话明确的发布授权，不另行发起 GitHub OAuth，也不重复询问已经确定的目标仓库。
+
+按工作区 Git 规则先同步远端，只提交本 Skill 的通用文档与脚本。项目中的 Skill 目录与仓库中的对应文件保持一致；其他任务的改动原样保留。最终提供 GitHub 仓库链接和实际提交号。
+
+默认直接通过 GitHub 交付 Skill。仅在用户明确要求时生成 ZIP、下载包或其他额外交付物。

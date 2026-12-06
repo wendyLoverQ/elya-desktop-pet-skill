@@ -1,4 +1,4 @@
-"""Write VMD files from an explicit motion plan and verified model bone names."""
+"""Write VMD files from an explicit plan and actual model bones. TRAE / GPT-6 / 模型 ID 无法确认。"""
 
 import argparse
 import hashlib
@@ -31,7 +31,7 @@ def write_motion(motion, bones):
     for item in sorted(frames, key=lambda f: (f["frame"], f["bone"])):
         bone, frame = item["bone"], item["frame"]
         if bone not in bones:
-            raise ValueError(f"Bone is absent from the verified rig: {bone}")
+            raise ValueError(f"Bone is absent from the supplied model rig: {bone}")
         if not isinstance(frame, int) or isinstance(frame, bool) or not 0 <= frame <= 0xFFFFFFFF:
             raise ValueError("Frame must be a nonnegative uint32")
         if (bone, frame) in seen:
@@ -83,7 +83,7 @@ def main():
     if not isinstance(bone_names, list) or not bone_names or not all(
         isinstance(name, str) and name.strip() for name in bone_names
     ):
-        raise ValueError("Plan requires verified, nonempty bone names")
+        raise ValueError("Plan requires actual, nonempty model bone names")
     if not isinstance(motions, list) or not motions:
         raise ValueError("Plan contains no motions")
     results = []
@@ -112,7 +112,6 @@ def main():
             "durationSeconds": duration,
             "boneTracks": track_count,
             "sha256": hashlib.sha256(data).hexdigest(),
-            "visualValidationRequired": True,
         })
     print(json.dumps({"motions": report}, ensure_ascii=False, indent=2))
 
